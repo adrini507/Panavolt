@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Circuitos | PANAVOLT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-azul-oscuro">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span>PANA<strong class="magenta">VOLT</strong></span></div>
+    <nav class="nav-links"><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <main class="contenedor subpagina-main">
+    <a href="index.html" class="volver-link">← Volver al inicio</a>
+    <section class="panel-herramienta">
+      <h1>Simulador de Circuitos</h1>
+      <p class="descripcion-corta">Puedes apuntar este visor a tu copia local de GitHub o a la versión web.</p>
+      <div class="grid-campos">
+        <label>URL o ruta local del simulador
+          <input type="text" id="urlSim" value="https://www.falstad.com/circuit/circuitjs.html" />
+        </label>
+      </div>
+      <button type="button" class="btn-accion" onclick="cargarSim()">Cargar simulador</button>
+      <iframe id="visor" class="visor-simulador" src="https://www.falstad.com/circuit/circuitjs.html" title="Simulador"></iframe>
+    </section>
+  </main>
+
+  <script>
+    function cargarSim(){
+      const u = document.getElementById('urlSim').value.trim();
+      if(u) document.getElementById('visor').src = u;
+    }
+  </script>
+</body>
+</html>

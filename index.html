@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PANAVOLT | Inicio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-azul-oscuro">
+  <!-- CABECERA LIMPIA SIN ISLA GIGANTE -->
+  <header class="barra-limpia">
+    <div class="grupo-izq">
+      <!-- Buscador compacto -->
+      <div class="buscador-wrap">
+        <input
+          type="search"
+          id="buscador-modulos"
+          class="buscador-texto"
+          placeholder="Buscador..."
+          aria-label="Buscador"
+        />
+        <div id="resultados-busqueda" class="resultados-busqueda" hidden></div>
+      </div>
+
+      <!-- Enlaces solo texto clicable en orden: Modulos, Informacion -->
+      <a href="#modulos" class="link-plano">Modulos</a>
+      <a href="#informacion" class="link-plano">Informacion</a>
+    </div>
+
+    <!-- Solo el logo vectorizado SVG, sin caja ni fondo alrededor -->
+    <a href="index.html" class="logo-svg-limpio" aria-label="PANAVOLT">
+      <svg viewBox="0 0 220 44" width="165" height="34" xmlns="http://www.w3.org/2000/svg">
+        <!-- Torre / arco eléctrico vectorizado -->
+        <polygon points="18,6 28,38 8,38" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+        <polyline points="12,18 24,18 14,28 26,28" fill="none" stroke="#ff1a93" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Texto PANAVOLT -->
+        <text x="38" y="29" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="900" letter-spacing="1">
+          PANA<tspan fill="#ff1a93">VOLT</tspan>
+        </text>
+      </svg>
+    </a>
+  </header>
+
+  <main>
+    <!-- PORTADA A TODO LO ANCHO -->
+    <section class="hero-full-banner">
+      <img src="img/hero-portada.jpg" alt="Portada PANAVOLT" class="hero-bg-img" />
+      <div class="hero-oscurecido"></div>
+
+      <!-- Título y texto sobre la imagen -->
+      <div class="flotante-centro">
+        <p class="tag">NEXTEL TEC · INGENIERÍA Y CIRCUITOS</p>
+        <h1>CIRCUITOS Y <span class="magenta">ENERGÍA</span></h1>
+        <p class="hero-desc">
+          Calculadoras, tablas técnicas y simulación eléctrica en una misma plataforma.
+        </p>
+      </div>
+
+      <!-- Botones abajo a la derecha -->
+      <div class="flotante-controles">
+        <a href="#modulos" class="pill-btn">6 Módulos</a>
+        <a href="SimuladorCircuitos.html" class="pill-btn pill-magenta">Simulador</a>
+      </div>
+    </section>
+
+    <!-- FRANJA CON LOS 6 BOTONES COMPACTOS (ESTILO ORIGINAL) -->
+    <section id="modulos" class="seccion-botones">
+      <div class="contenedor">
+        <div class="grid-6-original">
+          <a href="Calculadoraohms.html" class="btn-foto" style="background-image: url('img/ohm.jpg');">
+            <span class="btn-foto-overlay"></span>
+            <span class="btn-foto-titulo">LEY DE OHM</span>
+          </a>
+
+          <a href="ResistenciaColor.html" class="btn-foto" style="background-image: url('img/resistencia.jpg');">
+            <span class="btn-foto-overlay"></span>
+            <span class="btn-foto-titulo">RESISTENCIAS</span>
+          </a>
+
+          <a href="VueltasTransformador.html" class="btn-foto" style="background-image: url('img/transformador.jpg');">
+            <span class="btn-foto-overlay"></span>
+            <span class="btn-foto-titulo">TRANSFORMADOR</span>
+          </a>
+
+          <a href="TablaAWG.html" class="btn-foto" style="background-image: url('img/awg.jpg');">
+            <span class="btn-foto-overlay"></span>
+            <span class="btn-foto-titulo">TABLA AWG</span>
+          </a>
+
+          <a href="ConsumoEnergetico.html" class="btn-foto" style="background-image: url('img/consumo.jpg');">
+            <span class="btn-foto-overlay"></span>
+            <span class="btn-foto-titulo">CONSUMO</span>
+          </a>
+
+          <a href="SimuladorCircuitos.html" class="btn-foto" style="background-image: url('img/simulador.jpg');">
+            <span class="btn-foto-overlay"></span>
+            <span class="btn-foto-titulo">SIMULADOR</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN INFERIOR DE INFORMACIÓN -->
+    <section id="informacion" class="seccion-info">
+      <div class="contenedor info-layout">
+        <div class="info-columna-izq">
+          <h2>INFORMACIÓN DEL SISTEMA</h2>
+          <p class="sub-magenta">Herramientas de cálculo, referencia y simulación eléctrica</p>
+        </div>
+        <div class="info-columna-der">
+          <p>
+            Somos un espacio técnico orientado al diseño, prueba y cálculo de circuitos eléctricos y electrónicos.
+            Aquí puedes consultar valores de resistencias, dimensionar bobinados de transformadores, convertir calibres
+            AWG a milímetros cuadrados, estimar consumos energéticos y acceder al simulador de circuitos.
+          </p>
+          <p>
+            Selecciona cualquiera de los seis módulos superiores para abrir su herramienta dedicada.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-simple">
+    <p><strong class="magenta">PANAVOLT</strong> · <span class="magenta">Nextel Tec</span></p>
+  </footer>
+
+  <script>
+    const modulos = [
+      { nombre: 'Ley de Ohm', keywords: 'ohm voltaje corriente resistencia potencia v i r p', url: 'Calculadoraohms.html' },
+      { nombre: 'Resistencia por Color y Tamaño', keywords: 'resistencia color bandas ohms tamaño watts', url: 'ResistenciaColor.html' },
+      { nombre: 'Vueltas en Transformador', keywords: 'transformador vueltas espiras nucleo frecuencia', url: 'VueltasTransformador.html' },
+      { nombre: 'Tabla AWG a mm²', keywords: 'awg calibre cable mm2 milimetros', url: 'TablaAWG.html' },
+      { nombre: 'Consumo Energético', keywords: 'consumo energia kwh watts tarifa factura', url: 'ConsumoEnergetico.html' },
+      { nombre: 'Simulador de Circuitos', keywords: 'simulador circuitos falstad circuitlab', url: 'SimuladorCircuitos.html' }
+    ];
+
+    const inputBuscador = document.getElementById('buscador-modulos');
+    const cajaResultados = document.getElementById('resultados-busqueda');
+    const tarjetas = document.querySelectorAll('.grid-6-original .btn-foto');
+
+    inputBuscador.addEventListener('input', () => {
+      const q = inputBuscador.value.trim().toLowerCase();
+
+      tarjetas.forEach((card) => {
+        const texto = card.textContent.toLowerCase();
+        card.style.opacity = !q || texto.includes(q) ? '1' : '0.35';
+      });
+
+      if (!q) {
+        cajaResultados.hidden = true;
+        cajaResultados.innerHTML = '';
+        return;
+      }
+
+      const coincidencias = modulos.filter(
+        (m) => m.nombre.toLowerCase().includes(q) || m.keywords.includes(q)
+      );
+
+      cajaResultados.hidden = false;
+      if (!coincidencias.length) {
+        cajaResultados.innerHTML = '<div class="sin-resultados">Sin coincidencias</div>';
+        return;
+      }
+
+      cajaResultados.innerHTML = coincidencias
+        .map((m) => `<a href="${m.url}">${m.nombre}</a>`)
+        .join('');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.buscador-wrap')) {
+        cajaResultados.hidden = true;
+      }
+    });
+  </script>
+</body>
+</html>

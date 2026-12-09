@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vueltas en Transformador | PANAVOLT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-azul-oscuro">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span>PANA<strong class="magenta">VOLT</strong></span></div>
+    <nav class="nav-links"><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <main class="contenedor subpagina-main">
+    <a href="index.html" class="volver-link">← Volver al inicio</a>
+    <section class="panel-herramienta">
+      <h1>Calculador de Vueltas en Transformador</h1>
+      <p class="descripcion-corta">Calcula espiras estimadas para primario y secundario según frecuencia, área y flujo.</p>
+      <div class="grid-campos">
+        <label>Voltaje Primario (V)<input type="number" step="any" id="v1" value="120" /></label>
+        <label>Voltaje Secundario (V)<input type="number" step="any" id="v2" value="24" /></label>
+        <label>Frecuencia (Hz)<input type="number" step="any" id="freq" value="60" /></label>
+        <label>Área núcleo (cm²)<input type="number" step="any" id="area" value="6" /></label>
+        <label>Flujo Bmax (Gauss)<input type="number" step="any" id="flux" value="11000" /></label>
+      </div>
+      <button type="button" class="btn-accion" onclick="calcTrafo()">Calcular vueltas</button>
+      <div class="caja-resultado" id="res">Listo para calcular.</div>
+    </section>
+  </main>
+
+  <script>
+    function calcTrafo(){
+      const v1 = parseFloat(document.getElementById('v1').value);
+      const v2 = parseFloat(document.getElementById('v2').value);
+      const f = parseFloat(document.getElementById('freq').value);
+      const ac = parseFloat(document.getElementById('area').value);
+      const b = parseFloat(document.getElementById('flux').value);
+      const res = document.getElementById('res');
+      if([v1,v2,f,ac,b].some(x=>Number.isNaN(x)||x<=0)){ res.textContent='Ingresa valores mayores a 0.'; return; }
+      const espV = 1e8 / (4.44 * f * b * ac);
+      res.textContent = `Espiras/V: ${espV.toFixed(2)} | Primario: ~${Math.round(v1*espV)} vueltas | Secundario: ~${Math.round(v2*espV)} vueltas`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consumo Energético | PANAVOLT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-azul-oscuro">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span>PANA<strong class="magenta">VOLT</strong></span></div>
+    <nav class="nav-links"><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <main class="contenedor subpagina-main">
+    <a href="index.html" class="volver-link">← Volver al inicio</a>
+    <section class="panel-herramienta">
+      <h1>Calculadora de Consumo Energético</h1>
+      <div class="grid-campos">
+        <label>Potencia (Watts)<input type="number" step="any" id="w" value="150" /></label>
+        <label>Horas por día<input type="number" step="any" id="h" value="5" /></label>
+        <label>Tarifa por kWh ($)<input type="number" step="any" id="t" value="0.22" /></label>
+      </div>
+      <button type="button" class="btn-accion" onclick="calcConsumo()">Calcular</button>
+      <div class="caja-resultado" id="res">Listo para calcular.</div>
+    </section>
+  </main>
+
+  <script>
+    function calcConsumo(){
+      const w = parseFloat(document.getElementById('w').value);
+      const h = parseFloat(document.getElementById('h').value);
+      const t = parseFloat(document.getElementById('t').value);
+      const res = document.getElementById('res');
+      if([w,h,t].some(x=>Number.isNaN(x)||x<0)){ res.textContent='Ingresa valores válidos.'; return; }
+      const dia = (w*h)/1000, mes = dia*30;
+      res.textContent = `Diario: ${dia.toFixed(3)} kWh ($${(dia*t).toFixed(2)}) | Mensual (30d): ${mes.toFixed(2)} kWh ($${(mes*t).toFixed(2)})`;
+    }
+  </script>
+</body>
+</html>

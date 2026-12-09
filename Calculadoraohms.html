@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Ley de Ohm | PANAVOLT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-azul-oscuro">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span>PANA<strong class="magenta">VOLT</strong></span></div>
+    <nav class="nav-links"><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <main class="contenedor subpagina-main">
+    <a href="index.html" class="volver-link">← Volver al inicio</a>
+    <section class="panel-herramienta">
+      <h1>Calculadora de Ley de Ohm</h1>
+      <p class="descripcion-corta">Ingresa al menos dos valores conocidos para calcular el resto.</p>
+      <div class="grid-campos">
+        <label>Voltaje (V)<input type="number" step="any" id="v" /></label>
+        <label>Corriente (A)<input type="number" step="any" id="i" /></label>
+        <label>Resistencia (Ω)<input type="number" step="any" id="r" /></label>
+        <label>Potencia (W)<input type="number" step="any" id="p" /></label>
+      </div>
+      <button type="button" class="btn-accion" onclick="calcularOhm()">Calcular</button>
+      <div class="caja-resultado" id="res">Esperando valores...</div>
+    </section>
+  </main>
+
+  <script>
+    function calcularOhm() {
+      const V = parseFloat(document.getElementById('v').value);
+      const I = parseFloat(document.getElementById('i').value);
+      const R = parseFloat(document.getElementById('r').value);
+      const P = parseFloat(document.getElementById('p').value);
+      const res = document.getElementById('res');
+      let v = V, i = I, r = R, p = P;
+
+      if (!Number.isNaN(V) && !Number.isNaN(I)) { r = V / I; p = V * I; }
+      else if (!Number.isNaN(V) && !Number.isNaN(R)) { i = V / R; p = (V * V) / R; }
+      else if (!Number.isNaN(I) && !Number.isNaN(R)) { v = I * R; p = I * I * R; }
+      else if (!Number.isNaN(P) && !Number.isNaN(V)) { i = P / V; r = (V * V) / P; }
+      else if (!Number.isNaN(P) && !Number.isNaN(I)) { v = P / I; r = P / (I * I); }
+      else if (!Number.isNaN(P) && !Number.isNaN(R)) { v = Math.sqrt(P * R); i = Math.sqrt(P / R); }
+      else { res.textContent = 'Ingresa al menos dos datos numéricos.'; return; }
+
+      res.textContent = `V = ${v.toFixed(3)} V | I = ${i.toFixed(4)} A | R = ${r.toFixed(3)} Ω | P = ${p.toFixed(3)} W`;
+    }
+  </script>
+</body>
+</html>

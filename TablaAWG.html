@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabla AWG a mm² | PANAVOLT</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-azul-oscuro">
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><span>PANA<strong class="magenta">VOLT</strong></span></div>
+    <nav class="nav-links"><a href="index.html">Inicio</a></nav>
+  </header>
+
+  <main class="contenedor subpagina-main">
+    <a href="index.html" class="volver-link">← Volver al inicio</a>
+    <section class="panel-herramienta">
+      <h1>Tabla AWG a mm²</h1>
+      <div class="grid-campos">
+        <label>Buscar calibre AWG<input type="text" id="buscar" placeholder="Ej. 12, 18, 4/0..." /></label>
+      </div>
+      <table>
+        <thead><tr><th>AWG</th><th>Diámetro (mm)</th><th>Área (mm²)</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const awg = [['4/0',11.684,107.2],['2/0',9.266,67.4],['1/0',8.252,53.5],['2',6.543,33.6],['4',5.189,21.2],['6',4.115,13.3],['8',3.264,8.37],['10',2.588,5.26],['12',2.053,3.31],['14',1.628,2.08],['16',1.291,1.31],['18',1.024,0.823],['20',0.812,0.519],['22',0.644,0.326],['24',0.511,0.205],['26',0.405,0.129],['28',0.321,0.081],['30',0.255,0.051]];
+    const tbody = document.getElementById('tbody'), buscar = document.getElementById('buscar');
+    function pintar(q=''){
+      tbody.innerHTML = awg.filter(([c])=>c.toLowerCase().includes(q.trim().toLowerCase())).map(([c,d,a])=>`<tr><td>AWG ${c}</td><td>${d} mm</td><td>${a} mm²</td></tr>`).join('');
+    }
+    buscar.addEventListener('input',e=>pintar(e.target.value));
+    pintar();
+  </script>
+</body>
+</html>
